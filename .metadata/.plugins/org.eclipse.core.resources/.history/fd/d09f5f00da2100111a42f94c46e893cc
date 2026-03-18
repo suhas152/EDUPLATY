@@ -1,0 +1,42 @@
+package com.klef.eduplaty.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.klef.eduplaty.dto.CreateTeamDTO;
+import com.klef.eduplaty.dto.TeamDTO;
+import com.klef.eduplaty.service.TeamService;
+
+@RestController
+@RequestMapping("/teams")
+public class TeamController 
+{
+    @Autowired
+    private TeamService teamService;
+
+    @PostMapping
+    public String createTeam(@RequestBody CreateTeamDTO dto)
+    {
+        return teamService.createTeam(dto);
+    }
+
+    @PostMapping("/join")
+    public String joinTeam(@RequestParam Long teamId, @RequestParam Long studentId)
+    {
+        return teamService.joinTeam(teamId, studentId);
+    }
+
+    @GetMapping
+    public List<TeamDTO> getAllTeams()
+    {
+        return teamService.getAllTeams();
+    }
+
+    @GetMapping("/{id}")
+    public TeamDTO getTeam(@PathVariable Long id)
+    {
+        return teamService.getTeamById(id);
+    }
+}

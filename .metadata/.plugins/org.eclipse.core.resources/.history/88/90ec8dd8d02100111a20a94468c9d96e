@@ -1,0 +1,5 @@
+package com.klef.eduplaty.service;
+
+public interface ProjectService {
+
+}

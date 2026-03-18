@@ -1,0 +1,36 @@
+package com.klef.eduplaty.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.klef.eduplaty.dto.UserDTO;
+import com.klef.eduplaty.service.UserService;
+
+@RestController
+@CrossOrigin(origins = "*")
+@RequestMapping("/users")
+public class UserController 
+{
+    @Autowired
+    private UserService userService;
+
+    @GetMapping
+    public List<UserDTO> getAllUsers()
+    {
+        return userService.getAllUsers();
+    }
+
+    @GetMapping("/students")
+    public List<UserDTO> getStudents()
+    {
+        return userService.getAllStudents();
+    }
+
+    @GetMapping("/{id}")
+    public UserDTO getUser(@PathVariable Long id)
+    {
+        return userService.getUserById(id);
+    }
+}

@@ -1,0 +1,31 @@
+package com.klef.eduplaty.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.klef.eduplaty.dto.CreateEvaluationDTO;
+import com.klef.eduplaty.dto.EvaluationDTO;
+import com.klef.eduplaty.service.EvaluationService;
+
+@RestController
+@CrossOrigin(origins = "*")
+@RequestMapping("/evaluations")
+public class EvaluationController 
+{
+    @Autowired
+    private EvaluationService evaluationService;
+
+    @PostMapping
+    public String evaluate(@RequestBody CreateEvaluationDTO dto)
+    {
+        return evaluationService.evaluateTeam(dto);
+    }
+
+    @GetMapping("/team/{id}")
+    public List<EvaluationDTO> getByTeam(@PathVariable Long id)
+    {
+        return evaluationService.getEvaluationsByTeam(id);
+    }
+}

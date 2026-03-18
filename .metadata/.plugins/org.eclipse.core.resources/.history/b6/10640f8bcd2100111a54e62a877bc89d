@@ -1,0 +1,25 @@
+package com.klef.eduplaty.entity;
+package com.klefportal.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "team_members")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class TeamMember {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "team_id")
+    private Team team;
+
+    @ManyToOne
+    @JoinColumn(name = "student_id")
+    private User student;
+}
